@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Тап-тест</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#1b1e26;--accent:#8b7cff;--muted:#a7a9b4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:16px system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,420px);text-align:center}.tag{color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:30px;margin:10px 0 28px}.scorebox{background:var(--panel);border:1px solid #2b2f3b;border-radius:22px;padding:24px;margin-bottom:22px}
+.caption{color:var(--muted);font-size:14px}.score{font-size:64px;font-weight:800;line-height:1.2;margin-top:8px;font-variant-numeric:tabular-nums}
+button{width:100%;border:0;border-radius:18px;padding:20px 16px;font-size:18px;font-weight:750;cursor:pointer}
+#tap{background:var(--accent);color:white;min-height:76px;box-shadow:0 8px 26px #8b7cff33}
+#reset{margin-top:12px;background:var(--panel);color:#ddd;border:1px solid #303441;padding:15px}
+button:active{transform:scale(.98)}.hint{color:var(--muted);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+ <div class="tag">Тестовая мини-игра</div>
+ <h1>Тап-тест</h1>
+ <section class="scorebox">
+  <div class="caption">ТВОИ ОЧКИ</div>
+  <div class="score" id="score">0</div>
+ </section>
+ <button id="tap">НАЖАТЬ</button>
+ <button id="reset">Начать заново</button>
+ <div class="hint">Каждое нажатие добавляет одно очко.</div>
+</main>
+<script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+if(tg?.themeParams?.bg_color) document.documentElement.style.setProperty('--bg',tg.themeParams.bg_color);
+if(tg?.themeParams?.text_color) document.documentElement.style.setProperty('color',tg.themeParams.text_color);
+let score=0;
+const scoreEl=document.getElementById('score');
+document.getElementById('tap').addEventListener('click',()=>{score++;scoreEl.textContent=score;tg?.HapticFeedback?.impactOccurred('light')});
+document.getElementById('reset').addEventListener('click',()=>{score=0;scoreEl.textContent=score;tg?.HapticFeedback?.selectionChanged()});
+</script>
+</body>
+</html>
